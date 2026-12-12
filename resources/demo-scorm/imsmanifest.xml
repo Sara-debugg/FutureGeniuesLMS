@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="futuregenius-logic-lab">
+    <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+    <organizations><organization identifier="logic"><title>Logic Lab</title><item identifier="activity" identifierref="logic-resource"><title>Even or odd?</title></item></organization></organizations>
+    <resources><resource identifier="logic-resource" type="webcontent" href="index.html"><file href="index.html" /></resource></resources>
+</manifest>

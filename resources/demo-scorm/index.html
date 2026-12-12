@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>FutureGenius Logic Lab</title>
+        <style>
+            body {
+                font:
+                    18px/1.6 system-ui,
+                    sans-serif;
+                background: #15182e;
+                color: #f8fafc;
+                padding: 35px;
+            }
+            main {
+                max-width: 650px;
+                margin: auto;
+            }
+            button {
+                border: 0;
+                border-radius: 12px;
+                padding: 14px 26px;
+                background: #7b5eea;
+                color: white;
+                font: inherit;
+                cursor: pointer;
+                margin-right: 10px;
+            }
+            .badge {
+                color: #73e7c6;
+                letter-spacing: 0.12em;
+                font-size: 13px;
+            }
+            code {
+                background: #2b2b47;
+                padding: 4px 8px;
+                border-radius: 6px;
+            }
+            #result {
+                min-height: 70px;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <p class="badge">INTERACTIVE LOGIC LAB</p>
+            <h1>Even or odd?</h1>
+            <p>
+                The remainder operator <code>%</code> tells us what remains
+                after division. If <code>number % 2 == 0</code>, the number is
+                even.
+            </p>
+            <h2>What is 14 % 2?</h2>
+            <button type="button" data-answer="0">0</button>
+            <button type="button" data-answer="1">1</button>
+            <p id="result" role="status"></p>
+        </main>
+        <script>
+            if (window.API) window.API.LMSInitialize("");
+            document.querySelectorAll("[data-answer]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const passed = button.dataset.answer === "0";
+                    document.querySelector("#result").textContent = passed
+                        ? "Correct! 14 divides by 2 with no remainder. This activity is complete."
+                        : "Try again: 14 = 2 × 7, so there is no remainder.";
+                    if (passed && window.API) {
+                        window.API.LMSSetValue("cmi.core.score.raw", "100");
+                        window.API.LMSSetValue(
+                            "cmi.core.lesson_status",
+                            "passed",
+                        );
+                        window.API.LMSCommit("");
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

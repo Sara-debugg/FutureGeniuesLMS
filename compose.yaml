@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    env_file: .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_HOST: db
+      DB_DATABASE: futuregenius_lms
+      DB_USERNAME: futuregenius
+      DB_PASSWORD: ${LMS_DB_PASSWORD:?Set LMS_DB_PASSWORD in .env}
+      APP_KEY: ${APP_KEY:?Generate APP_KEY before deployment}
+      SESSION_SECURE_COOKIE: "true"
+    volumes:
+      - uploads:/var/www/html/storage/app
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: futuregenius_lms
+      MYSQL_USER: futuregenius
+      MYSQL_PASSWORD: ${LMS_DB_PASSWORD:?Set LMS_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${LMS_ROOT_PASSWORD:?Set LMS_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+volumes:
+  uploads:
+  mysql_data:
